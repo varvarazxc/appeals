@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    color: #333;
+}
+.container {
+    max-width: 1300px;
+    margin: 30px auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
+}
+h1 { font-size: 22px; margin-bottom: 20px; color: #1b5e20; }
+.user-panel {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #e8f5e9; padding: 10px 15px; border-radius: 6px; margin-bottom: 20px;
+}
+.user-panel a { color: #c62828; text-decoration: none; font-weight: bold; }
+.filters { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.filters input, .filters select { padding: 8px 12px; border: 1px solid #ccc; border-radius: 4px; }
+button, .btn-add {
+    background: #2e7d32; color: #fff; border: none; padding: 9px 16px;
+    border-radius: 4px; cursor: pointer; text-decoration: none;
+}
+button:hover, .btn-add:hover { background: #1b5e20; }
+.reset { padding: 9px 12px; color: #555; text-decoration: none; }
+.btn-add { margin-bottom: 20px; display: inline-block; }
+
+.content-wrapper { display: flex; gap: 20px; align-items: flex-start; }
+.table-section { flex: 2; }
+.stats-section { flex: 1; background: #fafafa; padding: 15px; border-radius: 6px; border: 1px solid #eee; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { padding: 12px; border-bottom: 1px solid #ddd; text-align: left; }
+th { background: #2e7d32; color: #fff; }
+tr:hover td { background: #f1f8e9; }
+.status-badge {
+    padding: 4px 8px; border-radius: 4px; font-size: 12px;
+    background: #e3f2fd; color: #1565c0; font-weight: bold;
+}
+.del { color: #c62828; text-decoration: none; }
+.empty { text-align: center; color: #888; }
+
+.card-form { display: flex; flex-direction: column; gap: 15px; max-width: 500px; margin: 0 auto; }
+.card-form label { display: flex; flex-direction: column; font-weight: bold; font-size: 14px; }
+.card-form input, .card-form select, .card-form textarea { padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px; }
+.actions { display: flex; gap: 10px; margin-top: 10px; }
+.alert { background: #ffebee; color: #c62828; padding: 10px; border-radius: 4px; margin-bottom: 15px; }

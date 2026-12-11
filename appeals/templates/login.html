@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container" style="max-width: 400px; margin-top: 100px;">
+    <h1 style="text-align: center;">Вход в систему</h1>
+    
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert" style="text-align: center;">{{ messages[0] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post" class="card-form">
+        <label>Логин
+            <input type="text" name="username" required placeholder="admin или user">
+        </label>
+        <label>Пароль
+            <input type="password" name="password" required placeholder="admin или 123">
+        </label>
+        <div class="actions" style="justify-content: center; margin-top: 15px;">
+            <button type="submit" style="width: 100%;">Войти</button>
+        </div>
+    </form>
+    
+    <div style="text-align: center; margin-top: 15px;">
+        <a href="/register" style="color: #555; text-decoration: none; font-size: 14px;">Нет аккаунта? <b>Зарегистрироваться</b></a>
+    </div>
+</div>
+</body>
+</html>

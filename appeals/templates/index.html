@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Учёт обращений граждан</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="container">
+    <div class="user-panel">
+        <div>Пользователь: <b>{{ session.username }}</b> ({{ 'Сотрудник' if session.role == 'admin' else 'Гражданин' }})</div>
+        <a href="/logout">Выйти</a>
+    </div>
+
+    <h1>{{ 'Панель сотрудника: ' if session.role == 'admin' else 'Мои обращения: ' }} Учёт обращений граждан</h1>
+
+    <form method="get" class="filters">
+        <input type="text" name="search" placeholder="Поиск по тексту..." value="{{ search_query }}">
+        <select name="category">
+            <option value="">Все категории</option>
+            <option value="Карантин растений" {% if category == 'Карантин растений' %}selected{% endif %}>Карантин растений</option>
+            <option value="Ветеринария" {% if category == 'Ветеринария' %}selected{% endif %}>Ветеринария</option>
+            <option value="Земельный надзор" {% if category == 'Земельный надзор' %}selected{% endif %}>Земельный надзор</option>
+        </select>
+        <select name="status">
+            <option value="">Все статусы</option>
+            <option value="Новое" {% if status == 'Новое' %}selected{% endif %}>Новое</option>
+            <option value="В работе" {% if status == 'В работе' %}selected{% endif %}>В работе</option>
+            <option value="Решено" {% if status == 'Решено' %}selected{% endif %}>Решено</option>
+        </select>
+        <button type="submit">Найти</button>
+        <a href="/" class="reset">Сбросить</a>
+    </form>
+
+    <a href="/add" class="btn-add">+ Оставить обращение</a>
+
+    <div class="content-wrapper">
+        <div class="table-section" style="flex: 100%;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        {% if session.role == 'admin' %}<th>Автор</th>{% endif %}
+                        <th>Дата</th>
+                        <th>Категория</th>
+                        <th>Текст</th>
+                        <th>Статус</th>
+                        {% if session.role == 'admin' %}<th></th>{% endif %}
+                    </tr>
+                </thead>
+                <tbody>
+                {% for r in rows %}
+                    <tr>
+                        <td>{{ r['id'] }}</td>
+                        {% if session.role == 'admin' %}<td>{{ r['author'] }}</td>{% endif %}
+                        <td>{{ r['reg_date'] }}</td>
+                        <td>{{ r['category'] }}</td>
+                        <td>{{ r['text'] }}</td>
+                        <td><span class="status-badge">{{ r['status'] }}</span></td>
+                        {% if session.role == 'admin' %}
+                        <td><a href="/delete/{{ r['id'] }}" class="del" onclick="return confirm('Удалить?')">Удалить</a></td>
+                        {% endif %}
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="empty">Обращений не найдено</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% if session.role == 'admin' %}
+        <div class="stats-section">
+            <h3>Статистика по категориям</h3>
+            <canvas id="statsChart"></canvas>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div id="chart-data" data-labels="{{ chart_labels }}" data-values="{{ chart_values }}"></div>
+<script src="{{ url_for('static', filename='chart.js') }}"></script>
+</body>
+</html>

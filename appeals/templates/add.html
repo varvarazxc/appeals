@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новое обращение</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1>Регистрация обращения</h1>
+    <form method="post" class="card-form">
+        <label>Дата регистрации
+            <input type="date" name="reg_date" required>
+        </label>
+        <label>Категория
+            <select name="category" required>
+                <option value="Карантин растений">Карантин растений</option>
+                <option value="Ветеринария">Ветеринария</option>
+                <option value="Земельный надзор">Земельный надзор</option>
+            </select>
+        </label>
+        <label>Текст обращения
+            <textarea name="text" rows="4" required placeholder="Введите суть обращения..."></textarea>
+        </label>
+        <label>Статус
+            <select name="status" required>
+                <option value="Новое">Новое</option>
+                <option value="В работе">В работе</option>
+                <option value="Решено">Решено</option>
+            </select>
+        </label>
+        <div class="actions">
+            <button type="submit">Сохранить</button>
+            <a href="/" class="reset">Отмена</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>
